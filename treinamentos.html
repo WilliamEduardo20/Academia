@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treinamentos - FitGYM</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+        Página de Treinamentos
+        ========================================================================== */
+
+        /* Títulos das Seções */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title h2 strong {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* --- Modalidades --- */
+        .modalities-section {
+            padding: 80px 5%;
+            background-color: var(--bg-light);
+        }
+
+        .modalities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .modality-card {
+            background-color: var(--text-light);
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+
+        .modality-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        .modality-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .modality-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .modality-card p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* --- Treinadores --- */
+        .trainers-section {
+            padding: 80px 5%;
+            background-color: var(--text-light);
+        }
+
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .trainer-card {
+            text-align: center;
+        }
+
+        /* Placeholder para as fotos dos treinadores (bolinhas cinzas) */
+        .trainer-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background-color: #ddd; /* Cor de fundo caso não tenha foto */
+            background-size: cover;
+            background-position: center;
+            border: 3px solid var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        /* ==========================================================================
+        Header de Treinamentos (Aprimorado)
+        ========================================================================== */
+        .treinamentos-header {
+            position: relative;
+            /* Usa a imagem da mulher agachando como fundo */
+            background: url('woman-doing-squats-smith-machine.jpg') no-repeat center 30%/cover;
+            min-height: 50vh; /* Altura um pouco maior para dar respiro */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            color: var(--text-light);
+            overflow: hidden;
+        }
+
+        /* Camada escura/esverdeada por cima da imagem para dar contraste ao texto */
+        .treinamentos-header .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Mistura preto com o verde da FitGYM (--primary-color) */
+            background: linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(83,141,56,0.6) 100%);
+            z-index: 1;
+        }
+
+        /* Garante que o texto fique acima do overlay escuro */
+        .treinamentos-header .page-header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            animation: fadeInDown 1s ease-out; /* Animação de entrada */
+        }
+
+        /* Estilo da "Tag/Badge" superior */
+        .badge {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 1.5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .treinamentos-header h1 {
+            font-size: 3.5rem;
+            font-weight: 400;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .treinamentos-header h1 strong {
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .treinamentos-header p {
+            font-size: 1.2rem;
+            color: #f0f0f0;
+            margin-bottom: 35px;
+            font-weight: 400;
+        }
+
+        /* Botão outline que preenche de verde ao passar o mouse */
+        .btn-header {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--primary-color);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-header:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px); /* Efeito de flutuar */
+            box-shadow: 0 10px 20px rgba(83, 141, 56, 0.4);
+        }
+
+        .btn-header i {
+            margin-left: 8px;
+        }
+
+        /* Animação suave de descida */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Ajustes para telas de celular */
+        @media (max-width: 768px) {
+            .treinamentos-header {
+                min-height: 40vh;
+            }
+            .treinamentos-header h1 {
+                font-size: 2.5rem;
+            }
+            .treinamentos-header p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="fitGYM-deitado.png" alt="FitGYM" class="logo">
+            </a>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="index.html">HOME</a>
+            <a href="planos.html">PLANOS</a>
+            <a href="treinamentos.html" class="active">TREINAMENTO</a>
+            <a href="./dicas.html">DICAS</a>
+        </nav>
+        
+        <div class="nav-actions">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Pesquisar...">
+                <button class="icon-btn search-toggle-btn" title="Buscar">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <button class="icon-btn" title="Carrinho"><i class="fas fa-shopping-cart"></i></button>
+            <a href="login.html" class="btn-login">LOGAR</a>
+        </div>
+    </header>
+
+    <section class="page-header treinamentos-header">
+        <div class="header-overlay"></div>
+        <div class="page-header-content">
+            <span class="badge"><i class="fas fa-fire"></i> Supere seus limites</span>
+            <h1>Nossos <strong>Treinamentos</strong></h1>
+            <p>Descubra a modalidade perfeita para alcançar seus objetivos e transformar seu corpo.</p>
+            <a href="#modalidades" class="btn-header">Explorar Modalidades <i class="fas fa-arrow-down"></i></a>
+        </div>
+    </section>
+
+    <section class="modalities-section">
+        <div class="section-title">
+            <h2>Escolha sua <strong>Modalidade</strong></h2>
+            <p>Variedade e equipamentos de ponta para o seu melhor desempenho.</p>
+        </div>
+        
+        <div class="modalities-grid">
+            <div class="modality-card">
+                <div class="modality-icon"><i class="fas fa-dumbbell"></i></div>
+                <h3>Musculação</h3>
+                <p>Equipamentos modernos e área de peso livre completa para hipertrofia e fortalecimento.</p>
+            </div>
+            <div class="modality-card">
+                <div class="modality-icon"><i class="fas fa-heartbeat"></i></div>
+                <h3>Cardio</h3>
+                <p>Esteiras, elípticos e bikes de última geração para melhorar seu condicionamento físico.</p>
+            </div>
+            <div class="modality-card">
+                <div class="modality-icon"><i class="fas fa-running"></i></div>
+                <h3>CrossFit</h3>
+                <p>Treinamento funcional de alta intensidade para superar seus limites diários.</p>
+            </div>
+            <div class="modality-card">
+                <div class="modality-icon"><i class="fas fa-music"></i></div>
+                <h3>Zumba & Ritmos</h3>
+                <p>Aulas dinâmicas e divertidas para queimar calorias dançando com muita energia.</p>
+            </div>
+            <div class="modality-card">
+                <div class="modality-icon"><i class="fas fa-bicycle"></i></div>
+                <h3>Spinning</h3>
+                <p>Aulas de ciclismo indoor com simulação de percursos e alta queima calórica.</p>
+            </div>
+            <div class="modality-card">
+                <div class="modality-icon"><i class="fas fa-yin-yang"></i></div>
+                <h3>Yoga & Pilates</h3>
+                <p>Foco na flexibilidade, postura, respiração e conexão entre corpo e mente.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="trainers-section">
+        <div class="section-title">
+            <h2>Nossos <strong>Especialistas</strong></h2>
+            <p>Profissionais qualificados prontos para guiar sua jornada.</p>
+        </div>
+
+        <div class="trainers-grid">
+            <div class="trainer-card">
+                <div class="trainer-img placeholder-img"></div>
+                <h4>Carlos Silva</h4>
+                <p class="specialty">Especialista em Hipertrofia</p>
+                <div class="trainer-social">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="trainer-card">
+                <div class="trainer-img placeholder-img"></div>
+                <h4>Ana Beatriz</h4>
+                <p class="specialty">Instrutora de CrossFit</p>
+                <div class="trainer-social">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="trainer-card">
+                <div class="trainer-img placeholder-img"></div>
+                <h4>Marcos Paulo</h4>
+                <p class="specialty">Coach de Emagrecimento</p>
+                <div class="trainer-social">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="trainer-card">
+                <div class="trainer-img placeholder-img"></div>
+                <h4>Juliana Costa</h4>
+                <p class="specialty">Professora de Yoga/Pilates</p>
+                <div class="trainer-social">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col brand-col">
+                <img src="fitGYM.png" alt="FitGYM" class="footer-logo">
+                <p class="footer-text">Transformando vidas através do movimento. Sua jornada para a melhor versão começa aqui.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col ex">
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="#">Unidades</a></li>
+                    <li><a href="#">Nossos Planos</a></li>
+                    <li><a href="#">Horários de Aulas</a></li>
+                    <li><a href="#">Trabalhe Conosco</a></li>
+                </ul>
+            </div>
+            <div class="footer-col ex">
+                <h4>Suporte</h4>
+                <ul>
+                    <li><a href="#">Central de Ajuda</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Área do Aluno</a></li>
+                </ul>
+            </div>
+            <div class="footer-col ex contact-col">
+                <h4>Contato & Localização</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Av. Principal, 1234 - Centro</li>
+                    <li><i class="fas fa-phone-alt"></i> (11) 98765-4321</li>
+                    <li><i class="fas fa-envelope"></i> contato@fitgym.com.br</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Seleciona o botão de lupa e a barra de pesquisa
+        const searchToggleBtn = document.querySelector('.search-toggle-btn');
+        const searchInput = document.querySelector('.search-input');
+
+        // Se eles existirem na página, adiciona o evento de clique
+        if (searchToggleBtn && searchInput) {
+            searchToggleBtn.addEventListener('click', () => {
+                // Alterna a classe 'active' que criamos no CSS
+                searchInput.classList.toggle('active');
+                
+                // Se a barra acabou de ser aberta, coloca o cursor de texto nela automaticamente
+                if (searchInput.classList.contains('active')) {
+                    searchInput.focus();
+                } else {
+                    // Se foi fechada, limpa o texto digitado
+                    searchInput.value = '';
+                }
+            });
+        }
+    </script>
+    
+</body>
+</html>

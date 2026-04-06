@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitGYM - Torne-se sua melhor versão</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+        Ajustes Específicos da Home
+        ========================================================================== */
+
+        /* Estilo Base para os Botões de Ação (Outline) */
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 35px;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(83, 141, 56, 0.3);
+        }
+
+        /* Estilo para o Botão Sólido (Ler mais no Blog) */
+        .btn-solid {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-solid:hover {
+            background-color: var(--primary-color);
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(83, 141, 56, 0.4);
+        }
+
+        /* Efeito de seta se movendo no hover */
+        .btn-outline i, .btn-solid i {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-outline:hover i, .btn-solid:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Banner Principal (Hero) */
+        .home-hero {
+            background: url('woman-doing-squats-smith-machine.jpg') no-repeat center 20%/cover;
+            height: 80vh; /* Altura da tela */
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        /* Criando o quadro fosco atrás do texto igual ao da primeira imagem */
+        .home-hero .hero-content {
+            background: rgba(255, 255, 255, 0.85); /* Fundo branco semi-transparente */
+            padding: 40px 50px;
+            border-left: 5px solid var(--primary-color);
+            max-width: 500px;
+        }
+
+        .home-hero h1 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .home-hero h1 strong {
+            font-weight: 800;
+        }
+
+        .home-hero p {
+            font-size: 1.2rem;
+            color: #444;
+            margin-bottom: 25px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Margens e espaçamentos para as seções da Home */
+        .home-section {
+            padding: 80px 5%;
+        }
+
+        .section-footer {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .bg-light-gray {
+            background-color: #f9f9f9;
+        }
+
+        /* ==========================================================================
+        Estilos Compartilhados (Treinamentos e Dicas na Home)
+        ========================================================================== */
+
+        /* Títulos das Seções */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title h2 strong {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* --- Grade de Modalidades (Treinamentos) --- */
+        .modalities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .modality-card {
+            background-color: #ffffff; /* Fundo branco pros cards */
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+
+        .modality-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        .modality-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .modality-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .modality-card p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* --- Grade de Blog (Dicas) --- */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .blog-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Imagem de placeholder do blog */
+        .blog-img {
+            height: 220px;
+            width: 100%;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .blog-card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card-content h3 {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .blog-card-content p {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .blog-meta {
+            font-size: 0.85rem;
+            color: #555;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="fitGYM-deitado.png" alt="FitGYM" class="logo">
+            </a>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="index.html" class="active">HOME</a>
+            <a href="planos.html">PLANOS</a>
+            <a href="treinamentos.html">TREINAMENTO</a>
+            <a href="dicas.html">DICAS</a>
+        </nav>
+        
+        <div class="nav-actions">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Pesquisar...">
+                <button class="icon-btn search-toggle-btn" title="Buscar">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <button class="icon-btn" title="Carrinho"><i class="fas fa-shopping-cart"></i></button>
+            <a href="login.html" class="btn-login">LOGAR</a>
+        </div>
+    </header>
+
+    <section class="hero-section home-hero">
+        <div class="hero-content">
+            <h1>Torne-se sua <br><strong>melhor Versão</strong></h1>
+            <p>Comece Hoje Mesmo!</p>
+            <a href="#planos" class="btn-solid hero-btn">Ver Planos</a>
+        </div>
+    </section>
+
+    <section class="modalities-section home-section">
+        <div class="section-title">
+            <h2>Nossos <strong>Treinamentos</strong></h2>
+            <p>Equipamentos de ponta e modalidades para todos os gostos.</p>
+        </div>
+        
+        <div class="modalities-grid">
+            <div class="modality-card">
+                <div class="modality-icon"><i class="fas fa-dumbbell"></i></div>
+                <h3>Musculação</h3>
+                <p>Equipamentos modernos e área de peso livre completa para hipertrofia e fortalecimento.</p>
+            </div>
+            <div class="modality-card">
+                <div class="modality-icon"><i class="fas fa-running"></i></div>
+                <h3>CrossFit</h3>
+                <p>Treinamento funcional de alta intensidade para superar seus limites diários.</p>
+            </div>
+            <div class="modality-card">
+                <div class="modality-icon"><i class="fas fa-bicycle"></i></div>
+                <h3>Spinning</h3>
+                <p>Aulas de ciclismo indoor com simulação de percursos e alta queima calórica.</p>
+            </div>
+        </div>
+        
+        <div class="section-footer">
+            <a href="treinamentos.html" class="btn-outline">
+                Ver Todas as Modalidades <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <section id="planos" class="pricing-section home-section">
+        <div class="section-title">
+            <h2>Escolha seu <strong>Plano</strong></h2>
+            <p>Temos a opção perfeita para a sua rotina.</p>
+        </div>
+
+        <div class="billing-toggle">
+            <button class="toggle-btn">Por Ano</button>
+            <button class="toggle-btn active">Por Mês</button>
+        </div>
+
+        <div class="pricing-cards">
+            <div class="card">
+                <h3 class="card-title">PLANO START</h3>
+                <h2 class="card-price">R$ 89,90/mês</h2>
+                <p class="card-desc">Acesso livre à musculação e área de cardio em horários selecionados. Inclui avaliação inicial.</p>
+                <a href="#" class="btn-card">Assine Já</a>
+            </div>
+
+            <div class="card highlight">
+                <h3 class="card-title">PLANO FIT</h3>
+                <h2 class="card-price highlight-price">R$ 129,90/mês</h2>
+                <p class="card-desc">Acesso total à musculação, cardio e todas as aulas coletivas. Sem restrição de horário.</p>
+                <a href="#" class="btn-card highlight-btn">Assine Já</a>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">PLANO ELITE</h3>
+                <h2 class="card-price">R$ 189,90/mês</h2>
+                <p class="card-desc">Tudo do plano Fit + acesso a todas as unidades, armário exclusivo e toalhas de treino.</p>
+                <a href="#" class="btn-card">Assine Já</a>
+            </div>
+        </div>
+
+        <div class="section-footer">
+            <a href="planos.html" class="btn-outline">
+                Comparar Benefícios <i class="fas fa-plus-circle"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="blog-section home-section bg-light-gray">
+        <div class="section-title">
+            <h2>Últimas <strong>Dicas</strong></h2>
+            <p>Conteúdos exclusivos para potencializar seus resultados.</p>
+        </div>
+        
+        <div class="blog-grid">
+            <article class="blog-card">
+                <div class="blog-img placeholder-img"></div>
+                <div class="blog-card-content">
+                    <h3>Alimentação Pré e Pós Treino</h3>
+                    <p>Entenda o que comer antes de treinar para ter energia e depois do treino para otimizar a sua recuperação.</p>
+                    <div class="blog-meta">
+                        <span class="author-name">Nutri Carla Dias</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-img placeholder-img"></div>
+                <div class="blog-card-content">
+                    <h3>Erros Comuns no Agachamento</h3>
+                    <p>O agachamento é o rei dos exercícios, mas executá-lo errado pode causar dores. Aprenda a ajustar.</p>
+                    <div class="blog-meta">
+                        <span class="author-name">Treinador Carlos</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-img placeholder-img"></div>
+                <div class="blog-card-content">
+                    <h3>Cardio antes ou depois?</h3>
+                    <p>A dúvida de milhões! Descubra qual é a ordem ideal dependendo do seu objetivo principal.</p>
+                    <div class="blog-meta">
+                        <span class="author-name">Treinador Carlos</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="section-footer">
+            <a href="dicas.html" class="btn-solid">
+                Ler mais no Blog <i class="fas fa-chevron-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col brand-col">
+                <img src="fitGYM.png" alt="FitGYM" class="footer-logo">
+                <p class="footer-text">Transformando vidas através do movimento. Sua jornada para a melhor versão começa aqui.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col ex">
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="#">Unidades</a></li>
+                    <li><a href="#">Nossos Planos</a></li>
+                    <li><a href="#">Horários de Aulas</a></li>
+                </ul>
+            </div>
+            <div class="footer-col ex contact-col">
+                <h4>Contato & Localização</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Av. Principal, 1234 - Centro</li>
+                    <li><i class="fas fa-phone-alt"></i> (11) 98765-4321</li>
+                    <li><i class="fas fa-envelope"></i> contato@fitgym.com.br</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const toggleBtns = document.querySelectorAll('.toggle-btn');
+        const priceElements = document.querySelectorAll('.card-price');
+        
+        const precosMes = ['R$ 89,90/mês', 'R$ 129,90/mês', 'R$ 189,90/mês'];
+        const precosAno = ['R$ 863,00/ano', 'R$ 1.247,00/ano', 'R$ 1.823,00/ano'];
+
+        toggleBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                toggleBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                if (btn.textContent.trim() === 'Por Ano') {
+                    priceElements.forEach((el, index) => {
+                        const isHighlight = el.classList.contains('highlight-price');
+                        el.textContent = precosAno[index];
+                        if (isHighlight) el.classList.add('highlight-price'); 
+                    });
+                } else {
+                    priceElements.forEach((el, index) => {
+                        const isHighlight = el.classList.contains('highlight-price');
+                        el.textContent = precosMes[index];
+                        if (isHighlight) el.classList.add('highlight-price');
+                    });
+                }
+            });
+        });
+    </script>
+    <script>
+        // Seleciona o botão de lupa e a barra de pesquisa
+        const searchToggleBtn = document.querySelector('.search-toggle-btn');
+        const searchInput = document.querySelector('.search-input');
+
+        // Se eles existirem na página, adiciona o evento de clique
+        if (searchToggleBtn && searchInput) {
+            searchToggleBtn.addEventListener('click', () => {
+                // Alterna a classe 'active' que criamos no CSS
+                searchInput.classList.toggle('active');
+                
+                // Se a barra acabou de ser aberta, coloca o cursor de texto nela automaticamente
+                if (searchInput.classList.contains('active')) {
+                    searchInput.focus();
+                } else {
+                    // Se foi fechada, limpa o texto digitado
+                    searchInput.value = '';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

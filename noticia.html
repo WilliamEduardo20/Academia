@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alimentação Pré e Pós Treino - FitGYM Blog</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+        Página Interna do Blog (Post Completo)
+        ========================================================================== */
+
+        .post-page {
+            padding: 60px 20px;
+            background-color: #f9f9f9;
+        }
+
+        .post-container {
+            max-width: 800px; /* Largura estreita para facilitar a leitura */
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+        }
+
+        /* Header do Post */
+        .post-category {
+            background-color: rgba(83, 141, 56, 0.1);
+            color: var(--primary-color);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .post-title {
+            font-size: 2.8rem;
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin: 20px 0;
+            font-weight: 800;
+        }
+
+        .post-subtitle {
+            font-size: 1.25rem;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        /* Informações do Autor */
+        .post-meta-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .author-avatar i {
+            font-size: 3rem;
+            color: #ccc;
+        }
+
+        .author-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .author-info strong {
+            font-size: 1.05rem;
+            color: var(--text-dark);
+        }
+
+        .author-info span {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* Imagem de Capa do Post */
+        .post-hero-image {
+            margin-bottom: 40px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .cover-img {
+            width: 100%;
+            height: 400px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Corpo do Texto */
+        .post-body {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .post-body p {
+            margin-bottom: 25px;
+        }
+
+        .post-body h2 {
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin: 40px 0 20px 0;
+        }
+
+        .post-body ul {
+            margin-bottom: 25px;
+            padding-left: 20px;
+        }
+
+        .post-body ul li {
+            margin-bottom: 10px;
+        }
+
+        /* Bloco de Citação */
+        .post-quote {
+            font-size: 1.4rem;
+            font-style: italic;
+            color: var(--primary-color);
+            border-left: 4px solid var(--primary-color);
+            padding: 20px 30px;
+            margin: 40px 0;
+            background-color: rgba(83, 141, 56, 0.05);
+            border-radius: 0 12px 12px 0;
+        }
+
+        /* Compartilhamento Social */
+        .post-share {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .post-share span {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .social-share {
+            display: flex;
+            gap: 10px;
+        }
+
+        .share-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background-color: #eee;
+            color: #555;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .share-btn:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* Seção Veja Também */
+        .related-posts-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .related-grid {
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            justify-content: center;
+        }
+
+        /* Responsividade do Post */
+        @media (max-width: 768px) {
+            .post-container {
+                padding: 30px 20px;
+            }
+            .post-title {
+                font-size: 2.2rem;
+            }
+            .cover-img {
+                height: 250px;
+            }
+            .post-share {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body class="bg-light-gray">
+
+    <header class="navbar">
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="fitGYM-deitado.png" alt="FitGYM" class="logo">
+            </a>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="index.html">HOME</a>
+            <a href="planos.html">PLANOS</a>
+            <a href="treinamentos.html">TREINAMENTO</a>
+            <a href="dicas.html" class="active">DICAS</a>
+        </nav>
+        
+        <div class="nav-actions">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Pesquisar...">
+                <button class="icon-btn search-toggle-btn" title="Buscar">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <button class="icon-btn" title="Carrinho"><i class="fas fa-shopping-cart"></i></button>
+            <a href="login.html" class="btn-login">LOGAR</a>
+        </div>
+    </header>
+
+    <main class="post-page">
+        <article class="post-container">
+            
+            <header class="post-header">
+                <span class="post-category">Nutrição</span>
+                <h1 class="post-title">Alimentação Pré e Pós Treino: O que comer para ter resultados</h1>
+                <p class="post-subtitle">Entenda o que comer antes de treinar para ter energia e depois do treino para otimizar a sua recuperação muscular.</p>
+                
+                <div class="post-meta-author">
+                    <div class="author-avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="author-info">
+                        <strong>Nutri Carla Dias</strong>
+                        <span>12 de Outubro de 2023 • 5 min de leitura</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="post-hero-image">
+                <div class="placeholder-img cover-img"></div>
+            </div>
+
+            <div class="post-body">
+                <p>A nutrição desempenha um papel fundamental nos resultados do seu treinamento. Não importa o quão intenso seja o seu treino na FitGYM, se a sua alimentação não estiver alinhada com os seus objetivos, você estará deixando resultados na mesa.</p>
+
+                <h2>O que comer antes do treino?</h2>
+                <p>A refeição pré-treino tem um objetivo principal: <strong>fornecer energia</strong>. Para isso, os carboidratos são seus melhores amigos. Eles preenchem os estoques de glicogênio nos músculos, garantindo que você não perca a força no meio do agachamento.</p>
+                
+                <ul>
+                    <li><strong>1 a 2 horas antes:</strong> Refeições sólidas como batata doce com frango, aveia com frutas ou um sanduíche natural.</li>
+                    <li><strong>30 minutos antes:</strong> Opte por carboidratos de rápida absorção, como uma banana, suco de uva integral ou um punhado de frutas secas.</li>
+                </ul>
+
+                <blockquote class="post-quote">
+                    "O carboidrato não é o vilão, ele é o combustível que faz o seu motor funcionar na potência máxima."
+                </blockquote>
+
+                <h2>O que comer pós-treino?</h2>
+                <p>Após o treino, o seu corpo está como uma esponja. Ele precisa de nutrientes para reparar as microlesões musculares causadas pelo exercício. É aqui que a <strong>proteína</strong> entra em cena.</p>
+                <p>Consumir uma boa fonte de proteína magra (frango, peixe, ovos, whey protein ou opções vegetais como tofu e ervilha) junto com uma porção de carboidratos ajuda na recuperação e evita a degradação muscular.</p>
+
+                <h2>Não esqueça da hidratação</h2>
+                <p>Beber água antes, durante e depois do treino é inegociável. Uma leve desidratação já é o suficiente para derrubar o seu rendimento em até 20%. Mantenha sua garrafinha sempre por perto.</p>
+            </div>
+            
+            <div class="post-share">
+                <span>Gostou dessa dica? Compartilhe:</span>
+                <div class="social-share">
+                    <button class="share-btn"><i class="fab fa-whatsapp"></i></button>
+                    <button class="share-btn"><i class="fab fa-facebook-f"></i></button>
+                    <button class="share-btn"><i class="fab fa-twitter"></i></button>
+                </div>
+            </div>
+
+        </article>
+    </main>
+
+    <script>
+        const searchToggleBtn = document.querySelector('.search-toggle-btn');
+        const searchInput = document.querySelector('.search-input');
+        if (searchToggleBtn && searchInput) {
+            searchToggleBtn.addEventListener('click', () => {
+                searchInput.classList.toggle('active');
+                if (searchInput.classList.contains('active')) {
+                    searchInput.focus();
+                } else {
+                    searchInput.value = '';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossos Planos - FitGYM</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+        Páginas Internas (Header Menor)
+        ========================================================================== */
+        .page-header {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 80px 5%;
+            text-align: center;
+            /* Fundo preto simples para páginas internas. Você pode colocar uma imagem aqui se quiser */
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('woman-doing-squats-smith-machine.jpg') center/cover;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .page-header h1 strong {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+
+        /* ==========================================================================
+        Tabela de Comparação de Planos
+        ========================================================================== */
+        .plan-comparison {
+            padding: 80px 5%;
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .plan-comparison h2 {
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 50px;
+            color: var(--text-dark);
+        }
+
+        .plan-comparison h2 strong {
+            font-weight: 700;
+        }
+
+        .comparison-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--text-light);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table th {
+            background-color: var(--btn-dark);
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .comparison-table th:first-child, .comparison-table td:first-child {
+            text-align: left;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .comparison-table .highlight-col {
+            background-color: rgba(83, 141, 56, 0.05); /* Fundo verde clarinho para o plano Fit */
+        }
+
+        .comparison-table th.highlight-col {
+            background-color: var(--primary-color); /* Cabeçalho verde */
+        }
+
+        .check-icon {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .cross-icon {
+            color: #ccc;
+            font-size: 1.2rem;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Responsividade da Tabela */
+        @media (max-width: 768px) {
+            .comparison-table th, .comparison-table td {
+                padding: 15px 10px;
+                font-size: 13px;
+            }
+            .page-header {
+                padding: 60px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="fitGYM-deitado.png" alt="FitGYM" class="logo">
+            </a>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="index.html">HOME</a>
+            <a href="planos.html" class="active">PLANOS</a>
+            <a href="./treinamentos.html">TREINAMENTO</a>
+            <a href="./dicas.html">DICAS</a>
+        </nav>
+        
+        <div class="nav-actions">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Pesquisar...">
+                <button class="icon-btn search-toggle-btn" title="Buscar">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <button class="icon-btn" title="Carrinho"><i class="fas fa-shopping-cart"></i></button>
+            <a href="login.html" class="btn-login">LOGAR</a>
+        </div>
+    </header>
+
+    <section class="page-header page-header-planos">
+        <div class="page-header-content">
+            <h1>Escolha o seu <strong>Plano</strong></h1>
+            <p>Invista em você. Temos a opção perfeita para a sua rotina.</p>
+        </div>
+    </section>
+
+    <section class="pricing-section">
+        <div class="billing-toggle">
+            <button class="toggle-btn">Por Ano</button>
+            <button class="toggle-btn active">Por Mês</button>
+        </div>
+
+        <div class="pricing-cards">
+            <div class="card">
+                <h3 class="card-title">PLANO START</h3>
+                <h2 class="card-price">R$ 89,90/mês</h2>
+                <p class="card-desc">Acesso livre à musculação e área de cardio em horários selecionados. Inclui avaliação inicial.</p>
+                <a href="#" class="btn-card">Assine Já</a>
+            </div>
+
+            <div class="card highlight">
+                <h3 class="card-title">PLANO FIT</h3>
+                <h2 class="card-price highlight-price">R$ 129,90/mês</h2>
+                <p class="card-desc">Acesso total à musculação, cardio e todas as aulas coletivas. Sem restrição de horário.</p>
+                <a href="#" class="btn-card highlight-btn">Assine Já</a>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">PLANO ELITE</h3>
+                <h2 class="card-price">R$ 189,90/mês</h2>
+                <p class="card-desc">Tudo do plano Fit + acesso a todas as unidades, armário exclusivo e toalhas de treino.</p>
+                <a href="#" class="btn-card">Assine Já</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="plan-comparison">
+        <div class="comparison-container">
+            <h2>Compare os <strong>Benefícios</strong></h2>
+            <div class="table-responsive">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Benefícios</th>
+                            <th>Start</th>
+                            <th class="highlight-col">Fit</th>
+                            <th>Elite</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Musculação e Cardio</td>
+                            <td><i class="fas fa-check check-icon"></i></td>
+                            <td class="highlight-col"><i class="fas fa-check check-icon"></i></td>
+                            <td><i class="fas fa-check check-icon"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Acesso sem restrição de horário</td>
+                            <td><i class="fas fa-times cross-icon"></i></td>
+                            <td class="highlight-col"><i class="fas fa-check check-icon"></i></td>
+                            <td><i class="fas fa-check check-icon"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Aulas Coletivas (Zumba, Spinning, etc.)</td>
+                            <td><i class="fas fa-times cross-icon"></i></td>
+                            <td class="highlight-col"><i class="fas fa-check check-icon"></i></td>
+                            <td><i class="fas fa-check check-icon"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Acesso a todas as unidades da rede</td>
+                            <td><i class="fas fa-times cross-icon"></i></td>
+                            <td class="highlight-col"><i class="fas fa-times cross-icon"></i></td>
+                            <td><i class="fas fa-check check-icon"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Toalha e Armário Exclusivo</td>
+                            <td><i class="fas fa-times cross-icon"></i></td>
+                            <td class="highlight-col"><i class="fas fa-times cross-icon"></i></td>
+                            <td><i class="fas fa-check check-icon"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col brand-col">
+                <img src="fitGYM.png" alt="FitGYM" class="footer-logo">
+                <p class="footer-text">Transformando vidas através do movimento. Sua jornada para a melhor versão começa aqui.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col ex">
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="#">Unidades</a></li>
+                    <li><a href="#">Nossos Planos</a></li>
+                    <li><a href="#">Horários de Aulas</a></li>
+                </ul>
+            </div>
+            <div class="footer-col ex contact-col">
+                <h4>Contato & Localização</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Av. Principal, 1234 - Centro</li>
+                    <li><i class="fas fa-phone-alt"></i> (11) 98765-4321</li>
+                    <li><i class="fas fa-envelope"></i> contato@fitgym.com.br</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const toggleBtns = document.querySelectorAll('.toggle-btn');
+        const priceElements = document.querySelectorAll('.card-price');
+        
+        // Ajuste os valores conforme a ordem dos cartões na página de planos
+        const precosMes = ['R$ 89,90/mês', 'R$ 129,90/mês', 'R$ 189,90/mês'];
+        const precosAno = ['R$ 863,00/ano', 'R$ 1.247,00/ano', 'R$ 1.823,00/ano'];
+
+        toggleBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                toggleBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                if (btn.textContent.trim() === 'Por Ano') {
+                    priceElements.forEach((el, index) => {
+                        const isHighlight = el.classList.contains('highlight-price');
+                        el.textContent = precosAno[index];
+                        if (isHighlight) el.classList.add('highlight-price'); 
+                    });
+                } else {
+                    priceElements.forEach((el, index) => {
+                        const isHighlight = el.classList.contains('highlight-price');
+                        el.textContent = precosMes[index];
+                        if (isHighlight) el.classList.add('highlight-price');
+                    });
+                }
+            });
+        });
+    </script>
+    <script>
+        // Seleciona o botão de lupa e a barra de pesquisa
+        const searchToggleBtn = document.querySelector('.search-toggle-btn');
+        const searchInput = document.querySelector('.search-input');
+
+        // Se eles existirem na página, adiciona o evento de clique
+        if (searchToggleBtn && searchInput) {
+            searchToggleBtn.addEventListener('click', () => {
+                // Alterna a classe 'active' que criamos no CSS
+                searchInput.classList.toggle('active');
+                
+                // Se a barra acabou de ser aberta, coloca o cursor de texto nela automaticamente
+                if (searchInput.classList.contains('active')) {
+                    searchInput.focus();
+                } else {
+                    // Se foi fechada, limpa o texto digitado
+                    searchInput.value = '';
+                }
+            });
+        }
+    </script>
+    
+</body>
+</html>
