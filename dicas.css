@@ -1,0 +1,243 @@
+/* ==========================================================================
+Página de Dicas / Blog
+========================================================================== */
+/* ==========================================================================
+Ajuste para Cards Clicáveis (Links)
+========================================================================== */
+a.blog-card {
+    text-decoration: none; /* Remove o sublinhado do link */
+    color: inherit; /* Faz o link herdar as cores normais do texto que já definimos */
+    display: flex; /* Garante que o layout interno continue funcionando */
+}
+/* Garante que os títulos dentro do card clicável não fiquem azuis */
+a.blog-card h3 {
+    color: var(--text-dark);
+}
+/* Se quiser um efeitinho extra no título ao passar o mouse no card inteiro: */
+a.blog-card:hover h3 {
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+/* Postagem de Destaque (Hero) */
+.featured-post {
+    position: relative;
+    background: url('woman-doing-squats-smith-machine.jpg') no-repeat center 20%/cover;
+    min-height: 65vh;
+    display: flex;
+    align-items: flex-end; /* Alinha o conteúdo para baixo */
+    padding: 60px 5%;
+    color: var(--text-light);
+}
+.featured-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gradiente que começa transparente no topo e fica escuro embaixo */
+    background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.9) 100%);
+    z-index: 1;
+}
+.featured-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+.featured-badge {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    color: white;
+}
+.featured-content h1 {
+    font-size: 3rem;
+    font-weight: 400;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+.featured-content h1 strong {
+    font-weight: 800;
+}
+.featured-content p {
+    font-size: 1.1rem;
+    color: #ddd;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    max-width: 700px;
+}
+.read-more-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--text-light);
+    color: var(--text-light);
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+.read-more-link:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+/* Seção do Grid de Posts */
+.blog-section {
+    padding: 80px 5%;
+    background-color: var(--bg-light);
+}
+.blog-section-title {
+    font-size: 2rem;
+    color: var(--text-dark);
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 40px;
+}
+.blog-card {
+    background-color: var(--text-light);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+.blog-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+.blog-img {
+    height: 220px;
+    width: 100%;
+    background-color: #ddd;
+    background-size: cover;
+    background-position: center;
+}
+.blog-card-content {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.blog-card-content h3 {
+    font-size: 1.25rem;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+.blog-card-content p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.6;
+    flex-grow: 1;
+}
+/* Informações do Autor / Data */
+.blog-meta {
+    display: flex;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #555;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+.author-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #ccc;
+    margin-right: 12px;
+}
+.author-name {
+    font-weight: 600;
+    margin-right: 8px;
+    color: var(--text-dark);
+}
+/* Botão Carregar Mais */
+.load-more-container {
+    text-align: center;
+    margin-top: 60px;
+}
+.btn-load-more {
+    background-color: var(--btn-dark);
+    color: var(--text-light);
+    border: none;
+    padding: 15px 40px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: var(--font-main);
+    transition: background-color 0.3s ease;
+}
+.btn-load-more:hover {
+    background-color: var(--primary-color);
+}
+/* CTA Inferior (Let's get started) */
+.bottom-cta {
+    background-color: var(--bg-dark);
+    padding: 80px 5%;
+    text-align: center;
+    color: var(--text-light);
+}
+.bottom-cta h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+.bottom-cta p {
+    font-size: 1.2rem;
+    color: #aaa;
+    margin-bottom: 40px;
+}
+/* Controles de Carrossel (Avançar e Retroceder) */
+.carousel-controls {
+    display: flex;
+    gap: 15px; /* Espaço entre os botões */
+    margin-top: 20px;
+}
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+.cta-buttons a {
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.btn-outline {
+    border: 2px solid #555;
+    color: var(--text-light);
+}
+.btn-outline:hover {
+    background-color: #555;
+}
+.btn-solid {
+    background-color: var(--primary-color);
+    color: var(--text-dark);
+}
+.btn-solid:hover {
+    background-color: #43702d; /* Verde ligeiramente mais escuro */
+}
+/* Responsividade */
+@media (max-width: 768px) {
+    .featured-post {
+        min-height: 50vh;
+        padding-bottom: 40px;
+    }
+    .featured-content h1 {
+        font-size: 2rem;
+    }
+    .cta-buttons {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,169 @@
+/* ==========================================================================
+Página Interna do Blog (Post Completo)
+========================================================================== */
+.post-page {
+    padding: 60px 20px;
+    background-color: #f9f9f9;
+}
+.post-container {
+    max-width: 800px; /* Largura estreita para facilitar a leitura */
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 50px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+}
+/* Header do Post */
+.post-category {
+    background-color: rgba(83, 141, 56, 0.1);
+    color: var(--primary-color);
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.post-title {
+    font-size: 2.8rem;
+    color: var(--text-dark);
+    line-height: 1.2;
+    margin: 20px 0;
+    font-weight: 800;
+}
+.post-subtitle {
+    font-size: 1.25rem;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+/* Informações do Autor */
+.post-meta-author {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+.author-avatar i {
+    font-size: 3rem;
+    color: #ccc;
+}
+.author-info {
+    display: flex;
+    flex-direction: column;
+}
+.author-info strong {
+    font-size: 1.05rem;
+    color: var(--text-dark);
+}
+.author-info span {
+    font-size: 0.9rem;
+    color: #888;
+}
+/* Imagem de Capa do Post */
+.post-hero-image {
+    margin-bottom: 40px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.cover-img {
+    width: 100%;
+    height: 400px;
+    background-color: #ddd;
+    background-size: cover;
+    background-position: center;
+}
+/* Corpo do Texto */
+.post-body {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #444;
+}
+.post-body p {
+    margin-bottom: 25px;
+}
+.post-body h2 {
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    margin: 40px 0 20px 0;
+}
+.post-body ul {
+    margin-bottom: 25px;
+    padding-left: 20px;
+}
+.post-body ul li {
+    margin-bottom: 10px;
+}
+/* Bloco de Citação */
+.post-quote {
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--primary-color);
+    border-left: 4px solid var(--primary-color);
+    padding: 20px 30px;
+    margin: 40px 0;
+    background-color: rgba(83, 141, 56, 0.05);
+    border-radius: 0 12px 12px 0;
+}
+/* Compartilhamento Social */
+.post-share {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.post-share span {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+.social-share {
+    display: flex;
+    gap: 10px;
+}
+.share-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background-color: #eee;
+    color: #555;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.share-btn:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+    transform: translateY(-3px);
+}
+/* Seção Veja Também */
+.related-posts-section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.related-grid {
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    justify-content: center;
+}
+/* Responsividade do Post */
+@media (max-width: 768px) {
+    .post-container {
+        padding: 30px 20px;
+    }
+    .post-title {
+        font-size: 2.2rem;
+    }
+    .cover-img {
+        height: 250px;
+    }
+    .post-share {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+}

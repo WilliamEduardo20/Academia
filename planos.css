@@ -1,0 +1,101 @@
+/* ==========================================================================
+Páginas Internas (Header Menor)
+========================================================================== */
+.page-header {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    padding: 80px 5%;
+    text-align: center;
+    /* Fundo preto simples para páginas internas. Você pode colocar uma imagem aqui se quiser */
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('woman-doing-squats-smith-machine.jpg') center/cover;
+}
+.page-header h1 {
+    font-size: 2.8rem;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+.page-header h1 strong {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.page-header p {
+    font-size: 1.1rem;
+    color: #ccc;
+}
+/* ==========================================================================
+Tabela de Comparação de Planos
+========================================================================== */
+.plan-comparison {
+    padding: 80px 5%;
+    background-color: var(--bg-light);
+    text-align: center;
+}
+.plan-comparison h2 {
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 50px;
+    color: var(--text-dark);
+}
+.plan-comparison h2 strong {
+    font-weight: 700;
+}
+.comparison-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.table-responsive {
+    overflow-x: auto;
+}
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--text-light);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.comparison-table th, .comparison-table td {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+.comparison-table th {
+    background-color: var(--btn-dark);
+    color: var(--text-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+.comparison-table th:first-child, .comparison-table td:first-child {
+    text-align: left;
+    font-weight: 600;
+    color: #444;
+}
+.comparison-table .highlight-col {
+    background-color: rgba(83, 141, 56, 0.05); /* Fundo verde clarinho para o plano Fit */
+}
+.comparison-table th.highlight-col {
+    background-color: var(--primary-color); /* Cabeçalho verde */
+}
+.check-icon {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+.cross-icon {
+    color: #ccc;
+    font-size: 1.2rem;
+}
+.comparison-table tr:last-child td {
+    border-bottom: none;
+}
+/* Responsividade da Tabela */
+@media (max-width: 768px) {
+    .comparison-table th, .comparison-table td {
+        padding: 15px 10px;
+        font-size: 13px;
+    }
+    .page-header {
+        padding: 60px 5%;
+    }
+}

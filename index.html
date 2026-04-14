@@ -5,270 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FitGYM - Torne-se sua melhor versão</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="index.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        /* ==========================================================================
-        Ajustes Específicos da Home
-        ========================================================================== */
-
-        /* Estilo Base para os Botões de Ação (Outline) */
-        .btn-outline {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px 35px;
-            border: 2px solid var(--primary-color);
-            color: var(--primary-color);
-            background: transparent;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-outline:hover {
-            background-color: var(--primary-color);
-            color: white;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(83, 141, 56, 0.3);
-        }
-
-        /* Estilo para o Botão Sólido (Ler mais no Blog) */
-        .btn-solid {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 16px 40px;
-            background-color: var(--text-dark);
-            color: var(--text-light);
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1rem;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            border: none;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        }
-
-        .btn-solid:hover {
-            background-color: var(--primary-color);
-            transform: scale(1.05);
-            box-shadow: 0 10px 25px rgba(83, 141, 56, 0.4);
-        }
-
-        /* Efeito de seta se movendo no hover */
-        .btn-outline i, .btn-solid i {
-            transition: transform 0.3s ease;
-        }
-
-        .btn-outline:hover i, .btn-solid:hover i {
-            transform: translateX(5px);
-        }
-
-        /* Banner Principal (Hero) */
-        .home-hero {
-            background: url('woman-doing-squats-smith-machine.jpg') no-repeat center 20%/cover;
-            height: 80vh; /* Altura da tela */
-            display: flex;
-            align-items: center;
-            padding: 0 10%;
-            position: relative;
-        }
-
-        /* Criando o quadro fosco atrás do texto igual ao da primeira imagem */
-        .home-hero .hero-content {
-            background: rgba(255, 255, 255, 0.85); /* Fundo branco semi-transparente */
-            padding: 40px 50px;
-            border-left: 5px solid var(--primary-color);
-            max-width: 500px;
-        }
-
-        .home-hero h1 {
-            font-size: 2.5rem;
-            font-weight: 400;
-            color: var(--text-dark);
-            line-height: 1.2;
-            margin-bottom: 10px;
-        }
-
-        .home-hero h1 strong {
-            font-weight: 800;
-        }
-
-        .home-hero p {
-            font-size: 1.2rem;
-            color: #444;
-            margin-bottom: 25px;
-        }
-
-        .hero-btn {
-            display: inline-block;
-            padding: 12px 30px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            margin-top: 10px;
-        }
-
-        /* Margens e espaçamentos para as seções da Home */
-        .home-section {
-            padding: 80px 5%;
-        }
-
-        .section-footer {
-            text-align: center;
-            margin-top: 50px;
-        }
-
-        .bg-light-gray {
-            background-color: #f9f9f9;
-        }
-
-        /* ==========================================================================
-        Estilos Compartilhados (Treinamentos e Dicas na Home)
-        ========================================================================== */
-
-        /* Títulos das Seções */
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
-        .section-title h2 {
-            font-size: 2.2rem;
-            font-weight: 400;
-            color: var(--text-dark);
-            margin-bottom: 10px;
-        }
-
-        .section-title h2 strong {
-            font-weight: 700;
-            color: var(--primary-color);
-        }
-
-        .section-title p {
-            color: #666;
-            font-size: 1.1rem;
-        }
-
-        /* --- Grade de Modalidades (Treinamentos) --- */
-        .modalities-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .modality-card {
-            background-color: #ffffff; /* Fundo branco pros cards */
-            padding: 40px 30px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border-bottom: 4px solid transparent;
-        }
-
-        .modality-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-            border-bottom: 4px solid var(--primary-color);
-        }
-
-        .modality-icon {
-            font-size: 3rem;
-            color: var(--primary-color);
-            margin-bottom: 20px;
-        }
-
-        .modality-card h3 {
-            font-size: 1.4rem;
-            margin-bottom: 15px;
-            color: var(--text-dark);
-        }
-
-        .modality-card p {
-            color: #555;
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        /* --- Grade de Blog (Dicas) --- */
-        .blog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 40px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .blog-card {
-            background-color: #ffffff;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .blog-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-        }
-
-        /* Imagem de placeholder do blog */
-        .blog-img {
-            height: 220px;
-            width: 100%;
-            background-color: #ddd;
-            background-size: cover;
-            background-position: center;
-        }
-
-        .blog-card-content {
-            padding: 25px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .blog-card-content h3 {
-            font-size: 1.25rem;
-            color: var(--text-dark);
-            margin-bottom: 12px;
-            line-height: 1.4;
-        }
-
-        .blog-card-content p {
-            font-size: 0.95rem;
-            color: #666;
-            margin-bottom: 25px;
-            line-height: 1.6;
-            flex-grow: 1;
-        }
-
-        .blog-meta {
-            font-size: 0.85rem;
-            color: #555;
-            border-top: 1px solid #eee;
-            padding-top: 15px;
-            font-weight: 600;
-        }
-    </style>
 </head>
 <body>
-
     <header class="navbar">
         <div class="logo-container">
             <a href="index.html">
-                <img src="fitGYM-deitado.png" alt="FitGYM" class="logo">
+                <img id="logo" src="fitGYM-deitado.png" alt="FitGYM" class="logo">
             </a>
         </div>
         
@@ -288,7 +33,7 @@
             </div>
             
             <button class="icon-btn" title="Carrinho"><i class="fas fa-shopping-cart"></i></button>
-            <a href="login.html" class="btn-login">LOGAR</a>
+            <a id="entrar" href="login.html" class="btn-login">ENTRAR</a>
         </div>
     </header>
 
@@ -354,7 +99,7 @@
                 <h3 class="card-title">PLANO FIT</h3>
                 <h2 class="card-price highlight-price">R$ 129,90/mês</h2>
                 <p class="card-desc">Acesso total à musculação, cardio e todas as aulas coletivas. Sem restrição de horário.</p>
-                <a href="#" class="btn-card highlight-btn">Assine Já</a>
+                <a href="#" class="btn-card">Assine Já</a>
             </div>
 
             <div class="card">
@@ -450,54 +195,8 @@
         </div>
     </footer>
 
-    <script>
-        const toggleBtns = document.querySelectorAll('.toggle-btn');
-        const priceElements = document.querySelectorAll('.card-price');
-        
-        const precosMes = ['R$ 89,90/mês', 'R$ 129,90/mês', 'R$ 189,90/mês'];
-        const precosAno = ['R$ 863,00/ano', 'R$ 1.247,00/ano', 'R$ 1.823,00/ano'];
-
-        toggleBtns.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                toggleBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                if (btn.textContent.trim() === 'Por Ano') {
-                    priceElements.forEach((el, index) => {
-                        const isHighlight = el.classList.contains('highlight-price');
-                        el.textContent = precosAno[index];
-                        if (isHighlight) el.classList.add('highlight-price'); 
-                    });
-                } else {
-                    priceElements.forEach((el, index) => {
-                        const isHighlight = el.classList.contains('highlight-price');
-                        el.textContent = precosMes[index];
-                        if (isHighlight) el.classList.add('highlight-price');
-                    });
-                }
-            });
-        });
-    </script>
-    <script>
-        // Seleciona o botão de lupa e a barra de pesquisa
-        const searchToggleBtn = document.querySelector('.search-toggle-btn');
-        const searchInput = document.querySelector('.search-input');
-
-        // Se eles existirem na página, adiciona o evento de clique
-        if (searchToggleBtn && searchInput) {
-            searchToggleBtn.addEventListener('click', () => {
-                // Alterna a classe 'active' que criamos no CSS
-                searchInput.classList.toggle('active');
-                
-                // Se a barra acabou de ser aberta, coloca o cursor de texto nela automaticamente
-                if (searchInput.classList.contains('active')) {
-                    searchInput.focus();
-                } else {
-                    // Se foi fechada, limpa o texto digitado
-                    searchInput.value = '';
-                }
-            });
-        }
-    </script>
+    <script type="module" src="./precos.js"></script>
+    <script type="module" src="./search.js"></script>
+    <script type="module" src="./mobile.js"></script>
 </body>
 </html>

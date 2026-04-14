@@ -67,7 +67,7 @@ ul {
 }
 
 .nav-links a:hover {
-    color: var(--primary-color);
+    color: #6cca41;
 }
 
 .nav-links a.active {
@@ -90,7 +90,7 @@ ul {
 }
 
 .icon-btn:hover {
-    color: var(--primary-color);
+    color: #6cca41;
 }
 
 .btn-login {
@@ -105,7 +105,7 @@ ul {
 }
 
 .btn-login:hover {
-    background-color: var(--text-dark);
+    background-color: rgb(102, 102, 102);
 }
 
 /* ==========================================================================
@@ -257,6 +257,20 @@ ul {
     font-weight: 700;
 }
 
+/* Efeito de Hover para os botões do Toggle */
+.toggle-btn:not(.active):hover {
+    background-color: #222222; /* Um cinza bem escuro, mas não preto total */
+    color: var(--primary-color); /* O texto muda para o verde da logo */
+    transform: scale(1.05); /* Um leve aumento de tamanho */
+    transition: all 0.3s ease; /* Transição suave */
+}
+
+/* Ajuste opcional: cursor de clique e transição no estado normal */
+.toggle-btn {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
 /* Cards de Preços */
 .pricing-cards {
     display: flex;
@@ -308,7 +322,7 @@ ul {
     display: block;
     width: 100%;
     padding: 12px 0;
-    background-color: #555;
+    background-color: #666;
     color: var(--text-light);
     border-radius: 25px;
     font-weight: 600;
@@ -448,10 +462,15 @@ ul {
 
 @media (max-width: 768px) {
     .navbar {
-        flex-direction: column;
         gap: 15px;
         padding: 15px;
     }
+    .btn-login {
+        padding: 10px 14px;
+    }
+    .search-container { justify-content: end; }
+    .search-input.active { width: 100%; }
+
     .hero {
         background-position: right center;
         text-align: center;
